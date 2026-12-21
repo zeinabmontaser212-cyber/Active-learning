@@ -79,9 +79,7 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 <div class="header">
 <img class="logo" src="IMG-20261220-WA9619.jpg">
 <img class="boyImg" src="IMG-20261220-WA0497.jpg">
-<button onclick="document.getElementById('infoModal').style.display='flex'" style="position: absolute; left: 5px; top: 5px; background: #ede7f6; color: #5e35b1; border: 1px solid #d1c4e9; border-radius: 20px; padding: 5px 11px; font-size: 12px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 2px 5px rgba(0,0,0,0.08);">
-  💡 الاستراتيجيات
-</button>
+<button onclick="document.getElementById('infoModal').style.display='flex'" style="position: absolute; left: 8px; top: 5px; width: 34px !important; height: 34px !important; padding: 0 !important; margin: 0 !important; border-radius: 50% !important; background: #ede7f6; color: #5e35b1; border: 1.5px solid #b39ddb; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">ℹ️</button>
 </div>
 <h1>استراتيجيات التعلم النشط</h1>
 <p>✍️ اكتب عنوان الدرس، واختر المادة وطبيعة الدرس، وهنرشح لك أنسب استراتيجية لتطبيقها مع طلابك </p>
@@ -327,19 +325,17 @@ document.getElementById("lesson").addEventListener("input", function() {
   }
 </script>
   <div id="infoModal" onclick="if(event.target===this)this.style.display='none'" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box;">
-  <div style="background: #fff7e6; border: 2px solid #7e57c2; border-radius: 18px; max-width: 400px; width: 100%; padding: 20px; text-align: right; box-shadow: 0 5px 15px rgba(0,0,0,0.2); max-height: 80vh; overflow-y: auto;">
+  <div style="background: #fff7e6; border: 2px solid #7e57c2; border-radius: 18px; max-width: 380px; width: 100%; padding: 20px; text-align: right; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0d6c3; padding-bottom: 10px; margin-bottom: 12px;">
-      <h3 style="margin: 0; color: #5e35b1; font-size: 17px;">✨ استراتيجيات التعلم النشط بالتطبيق</h3>
-      <button onclick="document.getElementById('infoModal').style.display='none'" style="background: #e53935; color: white; border: none; border-radius: 50%; width: 26px; height: 26px; font-weight: bold; cursor: pointer;">×</button>
+      <h3 style="margin: 0; color: #5e35b1; font-size: 17px;">🎓 عن تطبيق التعلم النشط</h3>
+      <button onclick="document.getElementById('infoModal').style.display='none'" style="width: 28px !important; height: 28px !important; padding: 0 !important; margin: 0 !important; background: #e53935; color: white; border: none; border-radius: 50% !important; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
     </div>
-    <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.9; font-size: 14px; color: #333;">
-      <li>🧠 <b>العصف الذهني:</b> لتوليد الأفكار الإبداعية وحل المشكلات.</li>
-      <li>🔍 <b>الاستقصاء والاكتشاف:</b> للبحث العلمي وتفسير الظواهر.</li>
-      <li>🍦 <b>أعواد المثلجات:</b> لضمان المشاركة العادلة وجذب الانتباه.</li>
-      <li>🎭 <b>لعب الأدوار:</b> لتجسيد المواقف التاريخية والاجتماعية.</li>
-      <li>🤝 <b>التعلم التعاوني:</b> للعمل الجماعي وتبادل الخبرات.</li>
-      <li>❓ <b>فكر - زاوج - شارك:</b> للتفكير الفردي ثم النقاش الثنائي.</li>
-    </ul>
+    <p style="font-size: 14px; line-height: 1.7; color: #333; margin: 0 0 10px 0;">
+      تطبيق تربوي تفاعلي يضم <b>17 استراتيجية من استراتيجيات التعلم النشط</b>، صُمم لمساعدة المعلمين والطلاب في اختيار الاستراتيجية الأنسب لطبيعة الدرس وهدفه التعليمي.
+    </p>
+    <p style="font-size: 13px; line-height: 1.6; color: #555; margin: 0; background: #f3e5f5; padding: 10px; border-radius: 10px;">
+      ✨ <b>المميزات:</b> ترشيح ذكي للاستراتيجية، عرض خطوات التنفيذ والمحاكاة الصفية، وإمكانية حفظ الخطة كملف PDF.
+    </p>
   </div>
 </div>
 </body>
