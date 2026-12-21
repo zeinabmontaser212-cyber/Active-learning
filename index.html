@@ -302,5 +302,26 @@ document.getElementById("lesson").addEventListener("input", function() {
   }
 });
 </script>
+  <div style="text-align: center; margin: 20px auto 30px auto;">
+  <button onclick="shareMyApp()" style="background-color: #2e7d32; color: white; border: none; padding: 12px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 3px 8px rgba(0,0,0,0.15);">
+    🔗 مشاركة التطبيق
+  </button>
+</div>
+
+<script>
+  function shareMyApp() {
+    const appUrl = window.location.href;
+    if (navigator.share) {
+      navigator.share({
+        title: 'تطبيق Active Learning - جامعة الأقصر',
+        text: 'جرب تطبيق استراتيجيات التعلم النشط الآن:',
+        url: appUrl
+      });
+    } else {
+      navigator.clipboard.writeText(appUrl);
+      alert('تم نسخ رابط التطبيق! يمكنك لصقه ومشاركته الآن.');
+    }
+  }
+</script>
 </body>
 </html>
