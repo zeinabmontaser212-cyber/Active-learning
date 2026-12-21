@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>استراتيجيات التعلم النشط</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+
+<script>
+  var s = document.createElement('script');
+  s.src = 'https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/html2pdf.js/0.10.1/' + 'html2pdf.bundle.min.js';
+  document.head.appendChild(s);
+</script>
+<style>
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://gstatic.com) format('truetype');
+}
+#sim, #details {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body{text-align:center;font-family:'Cairo',Arial;background:#fff7e6;padding:15px;margin:0;}
+/* باقي أكواد التنسيق كما هي بدون تغيير */
+body{text-align:center;font-family:'Cairo',Arial;background:#fff7e6;padding:15px;margin:0;}
+.header{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.header img.logo{width:45px;background:white;padding:5px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.1);position: absolute;right:5px;top:0}
+.boyImg{width:200px;height:auto;margin: 0 auto;}
+h1{font-size:38px;color:#7c3aed;margin:5px}
+h3{color:#1e3a8a;margin:5px;font-size:24px}
+p{font-size:23px}
+input,select{padding:16px;font-size:22px;border-radius:15px;border:2px solid #7c3aed;margin:8px;width:88%;text-align:center;font-family:'Cairo',Arial}
+button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radius:20px;font-size:24px;margin:12px;width:88%;font-family:'Cairo',Arial}
+#result{background:white;padding:20px;border-radius:20px;margin-top:20px;display:none}
+#sim{background:#ede9fe;padding:18px;border-radius:15px;margin-top:15px}
+.shake{font-size:90px}
+.subjectEmoji{font-size:55px}
+#classScene{font-size:55px;margin:12px;min-height:85px}
+#simText{font-size:23px;background:white;padding:14px;border-radius:15px;line-height:1.7}
+#details{display:none;background:#fff7e6;padding:14px;border-radius:15px;margin-top:12px;text-align:right;font-size:21px;line-height:1.9}
+#classScene span{display:inline-block;animation:jump 1s infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.credit{margin-top:28px;padding:14px;background:white;border-radius:15px;border:2px dashed #7c3aed}
+.credit small{font-size:16px;color:#888}
+.creditName{font-family:'Amiri',serif;font-size:38px;font-weight:700;color:#1e3a8a;line-height:1.5}
+/* تعديل التحميل - زي الكود القديم */
+@media print {
+  body { background: white; zoom: 1; padding: 0; margin: 0; }
+  body * { visibility: hidden; }
+  #result, #result * { visibility: visible; }
+  #result { position: absolute; top: 0; left: 0; width: 100%; box-sizing: border-box; padding: 15px; margin: 0; }
+  #result button { display: none !important; }
+  #sim { page-break-before: always; break-before: page; }
+  .printOnlyHead { display: flex !important; }
+}
+</style>
+</head>
+<body>
+<div id="printArea">
+<div class="header">
+<img class="logo" src="IMG-20261220-WA9619.jpg">
+<img class="boyImg" src="IMG-20261220-WA0497.jpg">
+</div>
+<h1>استراتيجيات التعلم النشط</h1>
+<p>✍️ اكتب عنوان الدرس، واختر المادة وطبيعة الدرس، وهنرشح لك أنسب استراتيجية لتطبيقها مع طلابك </p>
+<input id="lesson" placeholder="مثال: الثقوب السوداء ونهاية النجوم">
+<p>المادة:</p>
+<div id="subjectEmoji" class="subjectEmoji">🔬</div>
+<select id="subject" onchange="changeSubject()"><option>علوم</option><option>رياضيات</option><option>عربي</option><option>انجليزي</option><option>دراسات</option></select>
+<p>طبيعة الدرس:</p><select id="nature"><option>جديد</option><option>مراجعة</option><option>تطبيق</option></select>
+<p>هدف الدرس:</p><select id="goal"><option>فهم</option><option>حفظ</option><option>مهارة</option><option>قيم</option><option>إبداع</option><option>حل مشكلة</option></select>
+<p>الاستراتيجية:</p>
+<select id="stratChoose">
+<option>اقترح لي أنسب واحدة</option>
+<option>الاستقصاء</option><option>الخرائط الذهنية</option><option>التعلم باللعب</option><option>لعب الأدوار</option><option>المناقشة</option><option>فكر - شارك - ناقش</option><option>العصف الذهني</option><option>التعلم التعاوني</option><option>الجيكسو</option><option>التعلم بالمشكلات</option><option>التعلم بالمشروعات</option><option>تعليم الأقران</option><option>الفصل المقلوب</option><option>KWL</option><option>سرد القصص</option><option>المحطات</option><option>دراسة الحالة</option>
+</select>
+<button onclick="suggest()">اعرف الاستراتيجية</button>
+<div id="result">
+<h2 id="stratName"></h2><div id="stratEmoji" class="shake">🔬</div>
+<p id="stratWhat"></p><p id="stratSteps" style="text-align:right;line-height:1.9"></p>
+<button onclick="showDetails()">📖 اعرف أكثر عن الاستراتيجية</button><div id="details"></div>
+<div id="sim"><div id="classScene"></div><p id="simText">اضغط لتبدأ المحاكاة 👇</p><button onclick="nextStep()">الخطوة التالية</button></div>
+</div>
+</div>
+<button onclick="downloadPDF()">⬇️ تحميل الملف PDF</button>
+<p id="dlMsg" style="font-size:16px;color:#7c3aed"></p>
+<div class="credit"><small>إعداد</small><br><div class="creditName">زينب منتصر محمد</div><small>كلية التربية- جامعة الأقصر</small></div>
+<script>
+function downloadPDF() {
+  const box = document.getElementById("result");
+  const msg = document.getElementById("dlMsg");
+
+  if (box.style.display !== "block") {
+    alert("اضغط على (اعرف الاستراتيجية) أولاً!");
+    return;
+  }
+
+  // إضافة ترويسة جامعة الأقصر مع اللوجو
+  let pdfHead = document.querySelector(".printOnlyHead");
+  if (!pdfHead) {
+    pdfHead = document.createElement("div");
+    pdfHead.className = "printOnlyHead";
+    pdfHead.style.display = "none";
+    const logoSrc = document.querySelector(".logo").src;
+    pdfHead.innerHTML = '<div lang="ar" dir="rtl" style="width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;padding-bottom:8px;margin-bottom:12px"><img src="' + logoSrc + '" style="width:60px"><span style="color:#1e3a8a;font-weight:bold;font-size:18px">كلية التربية - جامعة الأقصر</span></div>';
+    box.prepend(pdfHead);
+  }
+
+  msg.innerText = "📄 اختر (حفظ بتنسيق PDF) من القائمة التي ستظهر لك...";
+  
+  setTimeout(function() {
+    window.print();
+    msg.innerText = "✅ تم فتح نافذة الحفظ!";
+  }, 300);
+}
+
+let step=0, steps=[], classScenes=[], simTexts=[];
+function getSubjectEmoji(s){if(s=="علوم")return"🔬";if(s=="رياضيات")return"🔢";if(s=="عربي")return"📚";if(s=="انجليزي")return"🔤";if(s=="دراسات")return"🌍";return"📚";}
+function changeSubject(){document.getElementById("subjectEmoji").innerText=getSubjectEmoji(document.getElementById("subject").value.trim());}
+function build(L, name, what, emoji, s, scenes, texts, detail){return {name:name, what:what, emoji:emoji, steps:s, scenes:scenes, texts:texts, detail:detail};}
+function getAll(L){
+return {
+"الاستقصاء": build(L, "🔬 استراتيجية التعلم بالاستقصاء", "في درس "+L+"، يتوصل الطالب للمعلومة بنفسه بالملاحظة والتساؤل والاستنتاج.", "🔬",
+["1. التهيئة: يعرض المعلم سؤالًا مثيرًا حول "+L,"2. صياغة التساؤل: يصيغ الطالب سؤاله وتوقعه حول "+L,"3. جمع المعلومات: يلاحظ ويبحث ويناقش حول "+L,"4. الاستنتاج: يستنتج الفكرة في "+L+" ويعرضها"],
+["<span>👨‍🏫</span> <span>❓</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🤔</span> <span>💭</span>","<span>🧑‍🎓</span> <span>🔍</span> <span>📚</span>","<span>🧑‍🎓</span> <span>🎤</span> <span>💡</span>"],
+["المعلم: يا ترى إيه اللي بيحصل في "+L+"؟","تتوقعوا إيه اللي هيحصل في "+L+"؟","يلا نلاحظ: إيه اللي اكتشفناه في "+L+"؟","وصلنا لإيه؟ نلخص "+L+" في جملة"],
+"<b>تعريف الاستقصاء:</b> يتوصل المتعلم للمعرفة بنفسه من خلال التساؤل والملاحظة وجمع المعلومات والاستنتاج.<br><b>دور المعلم:</b> يطرح المشكلة ويوجه بأسئلة.<br><b>دور المتعلم:</b> يلاحظ ويسأل ويستنتج.<br><b>المميزات:</b> تنمي التفكير الناقد.<br><b>العيوب:</b> تحتاج وقتًا أطول."),
+"الخرائط الذهنية": build(L, "🧩 الخرائط الذهنية", "في درس "+L+"، ننظم المعلومات في خريطة بصرية.", "🧩",
+["1. الفكرة الرئيسية في المنتصف: "+L,"2. نقسم "+L+" إلى أفكار فرعية","3. نربط كل فرع بمثال من "+L,"4. نراجع الخريطة ونلخص "+L],
+["<span>👨‍🏫</span> <span>✍️</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🧠</span> <span>🌿</span>","<span>🧑‍🎓</span> <span>🔗</span> <span>✏️</span>","<span>🧑‍🎓</span> <span>🗺️</span> <span>✅</span>"],
+["إيه الفكرة الرئيسية في "+L+"؟","نقسم "+L+" لإيه؟","إيه المثال لكل فرع في "+L+"؟","نلخص "+L+" في جملة واحدة"],
+"<b>تعريف الخرائط الذهنية:</b> تنظيم الأفكار حول فكرة رئيسية في شكل بصري متفرع.<br><b>دور المعلم:</b> يوضح طريقة الرسم.<br><b>دور المتعلم:</b> يرسم ويربط.<br><b>المميزات:</b> تسهل الحفظ.<br><b>العيوب:</b> تحتاج تدريبًا."),
+"التعلم باللعب": build(L, "🎲 التعلم باللعب", "في مراجعة "+L+"، نستخدم اللعب والمسابقة.", "🎲",
+["1. نحدد النقاط الأساسية في "+L,"2. نقسم الفصل إلى فرق","3. كل فريق يجيب عن أسئلة حول "+L,"4. نصحح ونلخص "+L],
+["<span>👨‍🏫</span> <span>📋</span> <span>🧑‍🎓</span>","<span>👨‍🏫</span> <span>👉</span> <span>👥</span>","<span>🧑‍🎓</span> <span>🎲</span> <span>⭐</span>","<span>👨‍🏫</span> <span>👏</span> <span>🏆</span>"],
+["مين فاكر أهم نقطة في "+L+"؟","هنقسم الفصل لمسابقة "+L,"السؤال: إيه أول حاجة نعرفها عن "+L+"؟","برافو! راجعنا "+L],
+"<b>تعريف التعلم باللعب:</b> التعلم من خلال ألعاب تعليمية هادفة.<br><b>دور المعلم:</b> يصمم اللعبة ويتابعها.<br><b>دور المتعلم:</b> يشارك ويلتزم بالقواعد.<br><b>المميزات:</b> ممتعة ومحفزة.<br><b>العيوب:</b> قد تتحول للهو إذا لم تضبط."),
+"لعب الأدوار": build(L, "🎭 لعب الأدوار", "في درس "+L+"، يجسد الطلاب موقفًا حقيقيًا.", "🎭",
+["1. نحدد موقفًا من الحياة فيه "+L,"2. نوزع الأدوار","3. نؤدي الموقف حول "+L,"4. نناقش ونستخلص الدرس من "+L],
+["<span>👨‍🏫</span> <span>🗣️</span> <span>🧑‍🎓</span>","<span>👨‍🏫</span> <span>👉</span> <span>🎭</span>","<span>🧑‍🎓</span> <span>🎭</span> <span>🎬</span>","<span>👨‍🏫</span> <span>💬</span> <span>💡</span>"],
+["تخيلوا موقف فيه "+L+"، هيحصل إيه؟","كل واحد هياخد دور في "+L,"الطالب بيمثل: أنا في موقف "+L,"اتعلمنا إيه من الموقف عن "+L+"؟"],
+"<b>تعريف لعب الأدوار:</b> تجسيد مواقف واقعية من خلال تمثيل الأدوار.<br><b>دور المعلم:</b> يحدد الموقف ويوزع الأدوار.<br><b>دور المتعلم:</b> يتقمص الدور ويؤديه.<br><b>المميزات:</b> تنمي المهارة والثقة.<br><b>العيوب:</b> بعض الطلاب يشعرون بالخجل."),
+"المناقشة": build(L, "💬 المناقشة", "في درس "+L+"، نناقش فكرة ونتبادل الآراء.", "💬",
+["1. نعرض فكرة مرتبطة بـ "+L,"2. كل طالب يعبر عن رأيه","3. نستمع ونناقش بهدوء","4. نتوصل لخلاصة الدرس في "+L],
+["<span>👨‍🏫</span> <span>📢</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🙋</span> <span>🗣️</span>","<span>🧑‍🎓</span> <span>💬</span> <span>👂</span>","<span>🧑‍🎓</span> <span>🤝</span> <span>❤️</span>"],
+["لو حصل موقف فيه "+L+"، هتتصرف إزاي؟","أنا رأيي في "+L+" إن...","اسمع زميلك: هو شايف "+L+" إزاي؟","الخلاصة اللي اتعلمناها من "+L+" هي..."],
+"<b>تعريف المناقشة:</b> تبادل الآراء حول فكرة للوصول لفهم أعمق.<br><b>دور المعلم:</b> يدير الحوار.<br><b>دور المتعلم:</b> يعبر ويستمع.<br><b>المميزات:</b> تنمي التعبير.<br><b>العيوب:</b> قد يسيطر بعض الطلاب."),
+"فكر - شارك - ناقش": build(L, "💬 فكر - شارك - ناقش", "في درس "+L+"، نفكر ونشارك ونناقش.", "💬",
+["1. فكر بمفردك في سؤال حول "+L,"2. شارك زميلك حول "+L,"3. اعرض فكرتك على الفصل حول "+L,"4. يلخص المعلم "+L],
+["<span>🧑‍🎓</span> <span>🤔</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>💬</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🗣️</span> <span>👨‍🏫</span>","<span>👨‍🏫</span> <span>✅</span> <span>📝</span>"],
+["فكر لوحدك: إيه اللي تعرفه عن "+L+"؟","قول لزميلك: فهمت "+L+" إزاي؟","مين يقول فكرته عن "+L+"؟","كده فهمنا "+L+" كلنا"],
+"<b>تعريف فكر - شارك - ناقش:</b> يفكر الطالب بمفرده ثم يشارك زميله ثم الفصل.<br><b>دور المعلم:</b> يطرح السؤال ويلخص.<br><b>دور المتعلم:</b> يفكر ويشارك.<br><b>المميزات:</b> سهلة وتشرك الكل.<br><b>العيوب:</b> تحتاج التزامًا بالوقت."),
+"العصف الذهني": build(L, "🌪️ العصف الذهني", "في درس "+L+"، نطلق كل الأفكار بدون نقد.", "🌪️",
+["1. يطرح المعلم سؤالًا حول "+L,"2. كل طالب يقول أي فكرة عن "+L,"3. نسجل كل الأفكار بدون نقد","4. نصنف الأفكار ونختار الأفضل في "+L],
+["<span>👨‍🏫</span> <span>❓</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>💡</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>📝</span> <span>💭</span>","<span>👨‍🏫</span> <span>✅</span> <span>🧑‍🎓</span>"],
+["قولي أي فكرة تيجي في بالك عن "+L+"؟","مفيش إجابة غلط، قولي فكرتك عن "+L,"جمعنا كام فكرة عن "+L+"؟","أحسن فكرة عن "+L+" هي..."],
+"<b>تعريف العصف الذهني:</b> توليد أكبر عدد من الأفكار حول موضوع دون نقد.<br><b>دور المعلم:</b> يطرح السؤال ويسجل ويشجع.<br><b>دور المتعلم:</b> يقترح أفكارًا بحرية.<br><b>المميزات:</b> تنمي الإبداع.<br><b>العيوب:</b> قد تخرج أفكار بعيدة."),
+"التعلم التعاوني": build(L, "👥 التعلم التعاوني", "في درس "+L+"، نتعلم معًا في مجموعات.", "👥",
+["1. يقسم المعلم الفصل لمجموعات في "+L,"2. كل مجموعة لها مهمة في "+L,"3. تتعاون المجموعة وتنجز مهمتها","4. تعرض كل مجموعة عملها في "+L],
+["<span>👨‍🏫</span> <span>👉</span> <span>👥</span>","<span>🧑‍🎓</span> <span>📋</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🤝</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🎤</span> <span>👏</span>"],
+["هنشتغل مجموعات في "+L+"، جاهزين؟","مجموعتك مهمتها إيه في "+L+"؟","تعاونوا: مين هيعمل إيه في "+L+"؟","اعرضوا شغلكم في "+L],
+"<b>تعريف التعلم التعاوني:</b> يتعلم الطلاب في مجموعات صغيرة لتحقيق هدف مشترك.<br><b>دور المعلم:</b> يقسم ويتابع ويقوم.<br><b>دور المتعلم:</b> يتعاون ويشارك.<br><b>المميزات:</b> تنمي التعاون والمسؤولية.<br><b>العيوب:</b> قد يعتمد البعض على الآخرين."),
+"الجيكسو": build(L, "🧩 الجيكسو - مجموعات الخبراء", "في درس "+L+"، كل طالب يبقى خبيرًا في جزء.", "🧩",
+["1. نقسم "+L+" إلى أجزاء","2. كل طالب يذاكر جزءه في "+L,"3. يجتمع الخبراء في نفس الجزء","4. كل خبير يعلم مجموعته "+L],
+["<span>👨‍🏫</span> <span>✂️</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>📚</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>👥</span> <span>💬</span>","<span>🧑‍🎓</span> <span>👨‍🏫</span> <span>🎤</span>"],
+["قسمنا "+L+" لأجزاء، جزؤك إيه؟","ذاكر جزأك في "+L+" كويس","قابل الخبراء اللي معاهم نفس الجزء في "+L,"علم مجموعتك جزأك في "+L],
+"<b>تعريف الجيكسو:</b> يقسم الدرس لأجزاء، ويتخصص كل طالب في جزء ثم يعلمه لزملائه.<br><b>دور المعلم:</b> يقسم وينظم.<br><b>دور المتعلم:</b> يذاكر ويعلم.<br><b>المميزات:</b> تنمي المسؤولية والثقة.<br><b>العيوب:</b> تحتاج تنظيمًا دقيقًا."),
+"التعلم بالمشكلات": build(L, "🧐 التعلم القائم على المشكلات", "في درس "+L+"، نبدأ بمشكلة حقيقية.", "🧐",
+["1. يعرض المعلم مشكلة في "+L,"2. نحدد ما نعرفه وما نحتاجه في "+L,"3. نبحث ونقترح حلولًا لـ "+L,"4. نعرض الحل ونقيمه في "+L],
+["<span>👨‍🏫</span> <span>⚠️</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🤔</span> <span>❓</span>","<span>🧑‍🎓</span> <span>🔍</span> <span>💡</span>","<span>🧑‍🎓</span> <span>🎤</span> <span>✅</span>"],
+["فيه مشكلة في "+L+"، هنحلها إزاي؟","إيه اللي نعرفه عن "+L+" وإيه اللي ناقصنا؟","يلا ندور على حل لمشكلة "+L,"الحل اللي وصلناله في "+L+" هو..."],
+"<b>تعريف التعلم بالمشكلات:</b> يبدأ التعلم بمشكلة واقعية، ويبحث الطالب عن حلها.<br><b>دور المعلم:</b> يطرح المشكلة ويوجه.<br><b>دور المتعلم:</b> يبحث ويقترح ويقيم.<br><b>المميزات:</b> تنمي حل المشكلات.<br><b>العيوب:</b> تحتاج وقتًا وبحثًا."),
+"التعلم بالمشروعات": build(L, "🏗️ التعلم القائم على المشروعات", "في درس "+L+"، ننفذ مشروعًا حقيقيًا.", "🏗️",
+["1. نحدد مشروعًا مرتبطًا بـ "+L,"2. نخطط للمشروع في "+L,"3. ننفذ المشروع ونوثقه","4. نعرض المشروع ونقيمه في "+L],
+["<span>👨‍🏫</span> <span>📋</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>✏️</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🔨</span> <span>🎨</span>","<span>🧑‍🎓</span> <span>🎤</span> <span>🏆</span>"],
+["مشروعنا في "+L+" هيكون إيه؟","خطتنا لمشروع "+L+" إيه؟","يلا ننفذ مشروع "+L,"اعرض مشروعك في "+L],
+"<b>تعريف التعلم بالمشروعات:</b> يتعلم الطالب من خلال تنفيذ مشروع متكامل.<br><b>دور المعلم:</b> يوجه ويتابع.<br><b>دور المتعلم:</b> يخطط وينفذ ويعرض.<br><b>المميزات:</b> يربط التعلم بالحياة.<br><b>العيوب:</b> يحتاج وقتًا وخامات."),
+"تعليم الأقران": build(L, "👩‍🏫 تعليم الأقران", "في درس "+L+"، طالب يعلم زميله.", "👩‍🏫",
+["1. يحدد المعلم النقاط الصعبة في "+L,"2. كل طالب متمكن يعلم زميله "+L,"3. يتبادل الطلاب الأدوار في "+L,"4. المعلم يصحح ويلخص "+L],
+["<span>👨‍🏫</span> <span>👉</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>👩‍🏫</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>💬</span> <span>🧑‍🎓</span>","<span>👨‍🏫</span> <span>✅</span> <span>👏</span>"],
+["مين فهم "+L+" ويقدر يشرحه؟","اشرح لزميلك "+L+" بطريقتك","بدلوا: دلوقتي انت اللي تشرح "+L,"كده كلنا فهمنا "+L],
+"<b>تعريف تعليم الأقران:</b> يعلم الطالب زميله ما أتقنه.<br><b>دور المعلم:</b> يحدد ويتابع ويصحح.<br><b>دور المتعلم:</b> يعلم ويتعلم.<br><b>المميزات:</b> تثبت المعلومة وتزيد الثقة.<br><b>العيوب:</b> قد ينقل الطالب معلومة خاطئة."),
+"الفصل المقلوب": build(L, "🔄 الفصل المقلوب", "في درس "+L+"، نذاكر في البيت ونطبق في الفصل.", "🔄",
+["1. الطالب يشاهد أو يقرأ عن "+L+" في البيت","2. في الفصل نسأل عن الصعب في "+L,"3. نطبق ونتدرب على "+L+" في الفصل","4. نلخص ونقيم "+L],
+["<span>🧑‍🎓</span> <span>🏠</span> <span>📱</span>","<span>🧑‍🎓</span> <span>❓</span> <span>👨‍🏫</span>","<span>🧑‍🎓</span> <span>✏️</span> <span>👥</span>","<span>👨‍🏫</span> <span>✅</span> <span>🧑‍🎓</span>"],
+["ذاكرت "+L+" في البيت؟","إيه اللي وقف معاك في "+L+"؟","يلا نطبق "+L+" مع بعض","كده طبقنا "+L+" صح"],
+"<b>تعريف الفصل المقلوب:</b> يذاكر الطالب الدرس في البيت، ويخصص وقت الفصل للتطبيق.<br><b>دور المعلم:</b> يجهز المحتوى ويوجه التطبيق.<br><b>دور المتعلم:</b> يذاكر ويطبق.<br><b>المميزات:</b> يستغل وقت الفصل.<br><b>العيوب:</b> يعتمد على التزام الطالب في البيت."),
+"KWL": build(L, "📝 KWL - اعرف - أريد أن أعرف - تعلمت", "في درس "+L+"، نبدأ بما نعرفه.", "📝",
+["1. ماذا نعرف عن "+L+"؟","2. ماذا نريد أن نعرف عن "+L+"؟","3. نتعلم ونبحث عن "+L,"4. ماذا تعلمنا في "+L+"؟"],
+["<span>🧑‍🎓</span> <span>🤔</span> <span>📝</span>","<span>🧑‍🎓</span> <span>❓</span> <span>💭</span>","<span>🧑‍🎓</span> <span>🔍</span> <span>📚</span>","<span>🧑‍🎓</span> <span>✅</span> <span>🎉</span>"],
+["إيه اللي تعرفه عن "+L+"؟","عاوز تعرف إيه عن "+L+"؟","يلا نتعلم "+L,"اتعلمت إيه جديد في "+L+"؟"],
+"<b>تعريف KWL:</b> يحدد الطالب ما يعرفه، وما يريد معرفته، ثم ما تعلمه.<br><b>دور المعلم:</b> يسجل ويوجه.<br><b>دور المتعلم:</b> يفكر ويبحث ويقيم.<br><b>المميزات:</b> تنظم التفكير.<br><b>العيوب:</b> تحتاج متابعة."),
+"سرد القصص": build(L, "📖 سرد القصص", "في درس "+L+"، نحكيه كقصة.", "📖",
+["1. المعلم يحكي قصة فيها "+L,"2. الطلاب يتخيلون أحداث "+L,"3. الطلاب يحكون القصة بطريقتهم عن "+L,"4. نستخلص الدرس من "+L],
+["<span>👨‍🏫</span> <span>📖</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>😮</span> <span>💭</span>","<span>🧑‍🎓</span> <span>🗣️</span> <span>📖</span>","<span>🧑‍🎓</span> <span>💡</span> <span>❤️</span>"],
+["كان يا ما كان، في "+L+"...","تخيلوا حصل إيه في قصة "+L+"؟","احكي القصة بتاعت "+L+" بطريقتك","اتعلمنا إيه من قصة "+L+"؟"],
+"<b>تعريف سرد القصص:</b> تقديم الدرس في شكل قصة مشوقة.<br><b>دور المعلم:</b> يحكي ويشوق.<br><b>دور المتعلم:</b> يستمع ويتخيل ويحكي.<br><b>المميزات:</b> تجذب الانتباه وتثبت المعلومة.<br><b>العيوب:</b> قد تطغى القصة على المعلومة."),
+"المحطات": build(L, "🚉 المحطات - الأركان", "في درس "+L+"، نتنقل بين محطات.", "🚉",
+["1. يجهز المعلم محطات في "+L,"2. كل مجموعة تبدأ في محطة في "+L,"3. نتنقل وننجز كل محطة في "+L,"4. نلخص كل المحطات في "+L],
+["<span>👨‍🏫</span> <span>🚉</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>1️⃣</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>➡️</span> <span>2️⃣</span>","<span>🧑‍🎓</span> <span>✅</span> <span>🎉</span>"],
+["المحطة الأولى في "+L+" إيه؟","ابدأوا في محطتكم في "+L,"انتقلوا للمحطة اللي بعدها في "+L,"خلصنا كل محطات "+L],
+"<b>تعريف المحطات:</b> يقسم الدرس لمحطات، ويتنقل الطلاب بينها لينجزوا أنشطة متنوعة.<br><b>دور المعلم:</b> يجهز المحطات ويتابع.<br><b>دور المتعلم:</b> يتنقل وينجز.<br><b>المميزات:</b> تنوع وتناسب أنماط التعلم.<br><b>العيوب:</b> تحتاج تجهيزًا ومكانًا."),
+"دراسة الحالة": build(L, "📁 دراسة الحالة", "في درس "+L+"، ندرس حالة واقعية.", "📁",
+["1. يعرض المعلم حالة في "+L,"2. نحلل الحالة في "+L,"3. نقترح حلولًا لحالة "+L,"4. نختار الحل الأنسب في "+L],
+["<span>👨‍🏫</span> <span>📁</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>🔍</span> <span>🧑‍🎓</span>","<span>🧑‍🎓</span> <span>💡</span> <span>💬</span>","<span>🧑‍🎓</span> <span>✅</span> <span>👏</span>"],
+["فيه حالة في "+L+"، تعالوا نحللها","إيه سبب المشكلة في حالة "+L+"؟","إيه الحلول لحالة "+L+"؟","أحسن حل لحالة "+L+" هو..."],
+"<b>تعريف دراسة الحالة:</b> دراسة حالة واقعية وتحليلها واقتراح حلول لها.<br><b>دور المعلم:</b> يعرض الحالة ويوجه التحليل.<br><b>دور المتعلم:</b> يحلل ويقترح.<br><b>المميزات:</b> تربط النظرية بالواقع.<br><b>العيوب:</b> تحتاج حالات جاهزة ووقتًا.")
+};
+}
+let currentDetail="";
+function smartPick(L, subject, nature, goal){
+let t = L.toLowerCase();
+let score = {};
+function add(k, v){ score[k]=(score[k]||0)+v; }
+if(t.includes("قصة")||t.includes("حكاية")) add("سرد القصص", 20);
+if(t.includes("مشكلة")||t.includes("تلوث")||t.includes("مرض")) add("التعلم بالمشكلات", 20);
+if(t.includes("مشروع")||t.includes("نصنع")||t.includes("نعمل")) add("التعلم بالمشروعات", 20);
+if(t.includes("تجربة")||t.includes("اكتشف")||t.includes("البناء الضوئي")||t.includes("الجهاز")) add("الاستقصاء", 20);
+if(t.includes("حالة")||t.includes("موقف")) add("دراسة الحالة", 20);
+if(t.includes("مسرح")||t.includes("دور")||t.includes("تمثيل")) add("لعب الأدوار", 20);
+if(t.includes("لعبة")||t.includes("مسابقة")) add("التعلم باللعب", 20);
+if(t.includes("خريطة")||t.includes("انواع")||t.includes("أنواع")||t.includes("اقسام")) add("الخرائط الذهنية", 15);
+if(t.includes("كسور")||t.includes("جمع")||t.includes("ضرب")||t.includes("قسمة")) add("المحطات", 15);
+if(subject=="عربي") add("سرد القصص", 6);
+if(subject=="علوم") add("الاستقصاء", 6);
+if(subject=="رياضيات") add("المحطات", 6);
+if(subject=="دراسات") add("دراسة الحالة", 6);
+if(subject=="انجليزي") add("لعب الأدوار", 6);
+if(nature=="مراجعة"){ add("التعلم باللعب", 10); add("تعليم الأقران", 8); add("KWL", 6); }
+if(nature=="تطبيق"){ add("لعب الأدوار", 10); add("المحطات", 8); add("الفصل المقلوب", 6); }
+if(nature=="جديد"){ add("الاستقصاء", 8); add("KWL", 8); add("فكر - شارك - ناقش", 6); }
+if(goal=="فهم"){ add("فكر - شارك - ناقش", 10); add("التعلم التعاوني", 8); add("الجيكسو", 6); }
+if(goal=="حفظ"){ add("الخرائط الذهنية", 10); add("تعليم الأقران", 6); }
+if(goal=="مهارة"){ add("المحطات", 10); add("لعب الأدوار", 8); add("الفصل المقلوب", 6); }
+if(goal=="قيم"){ add("المناقشة", 10); add("سرد القصص", 8); }
+if(goal=="إبداع"){ add("العصف الذهني", 10); add("التعلم بالمشروعات", 8); }
+if(goal=="حل مشكلة"){ add("التعلم بالمشكلات", 10); add("دراسة الحالة", 8); }
+let best="الاستقصاء"; let bestScore=-1;
+let keys=Object.keys(score);
+for(let k of keys){ if(score[k]>bestScore){ bestScore=score[k]; best=k; } }
+if(bestScore<10){
+let allKeys=["الاستقصاء","الخرائط الذهنية","التعلم باللعب","لعب الأدوار","المناقشة","فكر - شارك - ناقش","العصف الذهني","التعلم التعاوني","الجيكسو","التعلم بالمشكلات","التعلم بالمشروعات","تعليم الأقران","الفصل المقلوب","KWL","سرد القصص","المحطات","دراسة الحالة"];
+let h=0; for(let i=0;i<L.length;i++){ h+=L.charCodeAt(i); }
+best=allKeys[h % allKeys.length];
+}
+return best;
+}
+function suggest(){
+  const lessonVal = document.getElementById("lesson").value.trim();
+  const stratVal = document.getElementById("stratChoose").value;
+
+  if (lessonVal === "" && stratVal === "اقترح لي أنسب واحدة") {
+    document.getElementById("result").style.display = "none";
+    document.getElementById("details").style.display = "none";
+    document.getElementById("dlMsg").innerText = "";
+    alert("⚠️ من فضلك اكتب عنوان الدرس أو اختر استراتيجية أولاً!");
+    return;
+  }
+let L = document.getElementById("lesson").value.trim() || "\u0627\u0644\u064A\u0648\u0645";
+document.getElementById("details").style.display = "none";
+let subject=document.getElementById("subject").value.trim(); let nature=document.getElementById("nature").value.trim(); let goal=document.getElementById("goal").value.trim(); let choose=document.getElementById("stratChoose").value.trim();
+let all=getAll(L); let key="";
+if(choose!="اقترح لي أنسب واحدة"){ key=choose; } else { key=smartPick(L, subject, nature, goal); }
+let d=all[key]; currentDetail=d.detail;
+document.getElementById("result").style.display="block";
+document.getElementById("stratName").innerText=d.name;
+document.getElementById("stratWhat").innerText=d.what;
+document.getElementById("stratEmoji").innerText=d.emoji;
+document.getElementById("stratSteps").innerHTML="الخطوات:<br>"+d.steps.join("<br>");
+document.getElementById("details").style.display="none";
+steps=d.steps; classScenes=d.scenes; simTexts=d.texts; step=0;
+document.getElementById("simText").innerText="اضغط لتبدأ المحاكاة 👇";
+document.getElementById("classScene").innerHTML="<span>👨‍🏫</span> <span>🧑‍🎓</span> <span>🧑‍🎓</span> <span>🧑‍🎓</span>";
+}
+function showDetails(){let dd=document.getElementById("details"); if(dd.style.display=="none"){dd.innerHTML=currentDetail; dd.style.display="block";} else {dd.style.display="none";}}
+function nextStep(){if(step<simTexts.length){document.getElementById("classScene").innerHTML=classScenes[step]; document.getElementById("simText").innerText=simTexts[step]; step++;} else {document.getElementById("classScene").innerHTML="<span>🎉</span> <span>👏</span> <span>🎉</span>"; document.getElementById("simText").innerText="🎉 خلصنا! كده طبقنا الاستراتيجية";}}
+
+document.getElementById("lesson").addEventListener("input", function() {
+  if (this.value.trim() === "") {
+    document.getElementById("result").style.display = "none";
+    document.getElementById("details").style.display = "none";
+    document.getElementById("dlMsg").innerText = "";
+  }
+});
+</script>
+</body>
+</html>
