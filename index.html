@@ -1,4 +1,4 @@
-!DOCTYYPE html>
+<!DOCTYYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -42,8 +42,8 @@ body{text-align:center;font-family:'Cairo',Arial;background:#fff7e6;padding:15px
 /* باقي أكواد التنسيق كما هي بدون تغيير */
 body{text-align:center;font-family:'Cairo',Arial;background:#fff7e6;padding:15px;margin:0;}
 .header{position:relative;display:flex;justify-content:center;align-items:flex-start}
-.header img.logo{width:37px;mix-blend-mode:multiply;padding:5px;position:absolute;right:5px;top:0}
- 
+.header img.logo1{width:37px;mix-blend-mode:multiply;padding:5px;position:absolute;right:5px;top:0}
+.header img.logo2{width:85px;mix-blend-mode:multiply;padding:5px;position:absolute;left:5px;top:0px}  
 .boyImg{width:200px;height:auto;margin: 0 auto;}
 h1{font-size:38px;color:#7c3aed;margin:5px}
 h3{color:#1e3a8a;margin:5px;font-size:24px}
@@ -76,12 +76,13 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 </head>
 <body>
 <div id="printArea">
-<div class="header">
-<img class="logo" src="IMG-20261220-WA9619.jpg">
-<img class="boyImg" src="IMG-20261220-WA0497.jpg">
-<button onclick="document.getElementById('infoModal').style.display='flex'" style="position: absolute; left: 8px; top: 5px; width: 34px !important; height: 34px !important; padding: 0 !important; margin: 0 !important; border-radius: 50% !important; background: #ede7f6; color: #5e35b1; border: 1.5px solid #b39ddb; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">ℹ️</button>
+<div class="header" style="display:flex; justify-content:space-between; align-items:center; width:100%; box-sizing:border-box; padding:5px 8px;">
+  <img class="logo1" src="IMG-20261220-WA9619.jpg" style="position:static !important; width:60px !important; height:60px !important; object-fit:contain; mix-blend-mode:multiply; margin:0; padding:0;">
+  <img class="boyImg" src="IMG-20261220-WA0497.jpg" style="width:165px; height:auto; margin:0 auto;">
+  <img class="logo2" src="IMG_096ac090-7630-4b9a-8d53-9725a1ec15f1 1.png" style="position:static !important; width:60px !important; height:60px !important; object-fit:contain; mix-blend-mode:multiply; margin:0; padding:0;">
 </div>
-<h1>استراتيجيات التعلم النشط</h1>
+
+<h1> استراتيجيات التعلم النشط</h1>
 <p>✍️ اكتب عنوان الدرس، واختر المادة وطبيعة الدرس، وهنرشح لك أنسب استراتيجية لتطبيقها مع طلابك </p>
 <input id="lesson" placeholder="مثال: الثقوب السوداء">
 <p>المادة:</p>
@@ -121,8 +122,9 @@ function downloadPDF() {
     pdfHead = document.createElement("div");
     pdfHead.className = "printOnlyHead";
     pdfHead.style.display = "none";
-    const logoSrc = document.querySelector(".logo").src;
-    pdfHead.innerHTML = '<div lang="ar" dir="rtl" style="width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;padding-bottom:8px;margin-bottom:12px"><img src="' + logoSrc + '" style="width:60px"><span style="color:#1e3a8a;font-weight:bold;font-size:18px">كلية التربية - جامعة الأقصر</span></div>';
+        const logo1Src = document.querySelector(".logo1").src;
+    const logo2Src = document.querySelector(".logo2").src;
+    pdfHead.innerHTML = '<div lang="ar" dir="rtl" style="width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;padding-bottom:8px;margin-bottom:12px"><img src="' + logo1Src + '" style="width:60px;height:60px;object-fit:contain"><img src="' + logo2Src + '" style="width:60px;height:60px;object-fit:contain"></div>';
     box.prepend(pdfHead);
   }
 
@@ -303,17 +305,18 @@ document.getElementById("lesson").addEventListener("input", function() {
   }
 });
 </script>
-  <div style="text-align: center; margin: 20px auto 30px auto;">
-  <button onclick="shareMyApp()" style="background-color: #2e7d32; color: white; border: none; padding: 12px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 3px 8px rgba(0,0,0,0.15);">
-    🔗 مشاركة التطبيق
-  </button>
-</div>
-<div style="text-align: center; margin: 10px auto 25px auto;">
-  <button onclick="downloadApk()" style="background-color: #1565c0; color: white; border: none; padding: 12px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 3px 8px rgba(0,0,0,0.15);">
-    📲 تحميل تطبيق الأندرويد (APK)
-  </button>
-</div>
-
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 15px auto 25px auto; width: 100%;">
+    <button onclick="shareMyApp()" style="background: #10b981; color: white; border: none; padding: 14px 20px; border-radius: 20px; font-size: 20px; width: 88%; margin: 0; font-family: 'Cairo', Arial; font-weight: 600; cursor: pointer;">
+      🔗 مشاركة التطبيق
+    </button>
+    <button onclick="downloadApk()" style="background: #2563eb; color: white; border: none; padding: 14px 20px; border-radius: 20px; font-size: 20px; width: 88%; margin: 0; font-family: 'Cairo', Arial; font-weight: 600; cursor: pointer;">
+      📲 تحميل تطبيق الأندرويد (APK)
+    </button>
+    <button onclick="document.getElementById('infoModal').style.display='flex'" style="background: #ede9fe; color: #5e35b1; border: 2px solid #b39ddb; padding: 14px 20px; border-radius: 20px; font-size: 20px; width: 88%; margin: 0; font-family: 'Cairo', Arial; font-weight: 600; cursor: pointer;">
+      ℹ️ عن تطبيق التعلم النشط
+    </button>
+  </div>
+  
 <script>
   function downloadApk() {
     const part1 = "https://www.appcreator24";
