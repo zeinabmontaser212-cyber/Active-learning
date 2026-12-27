@@ -144,7 +144,25 @@ function downloadPDF() {
 }
 
 let step=0, steps=[], classScenes=[], simTexts=[];
-function getSubjectEmoji(s){if(s=="علوم")return"🔬";if(s=="رياضيات")return"🔢";if(s=="عربي")return"📚";if(s=="انجليزي")return"🔤";if(s=="دراسات")return"🌍";return"📚";}
+function resetApp() {
+  document.getElementById("lesson").value = "";
+  document.getElementById("subject").selectedIndex = 0;
+  changeSubject();
+  document.getElementById("nature").selectedIndex = 0;
+  document.getElementById("goal").selectedIndex = 0;
+  document.getElementById("stratChoose").selectedIndex = 0;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("details").style.display = "none";
+  document.getElementById("dlMsg").innerText = "";
+}
+
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "visible") {
+    resetApp();
+  }
+});
+window.addEventListener("pageshow", resetApp);
+  function getSubjectEmoji(s){if(s=="علوم")return"🔬";if(s=="رياضيات")return"🔢";if(s=="عربي")return"📚";if(s=="انجليزي")return"🔤";if(s=="دراسات")return"🌍";return"📚";}
 function changeSubject(){document.getElementById("subjectEmoji").innerText=getSubjectEmoji(document.getElementById("subject").value.trim());}
 function build(L, name, what, emoji, s, scenes, texts, detail){return {name:name, what:what, emoji:emoji, steps:s, scenes:scenes, texts:texts, detail:detail};}
 function getAll(L){
