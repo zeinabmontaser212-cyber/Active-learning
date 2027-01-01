@@ -302,13 +302,15 @@ function changeSubject() {
   document.getElementById("subjectEmoji").innerText = getSubjectEmoji(subj);
   const box = document.getElementById("quickExamples");
   if (box && subjectExamples[subj]) {
-    const label = `<div style="width:100%;font-size:14px;color:#6b7280;margin-bottom:2px;">💡 أمثلة سريعة:</div>`;
-    const buttons = subjectExamples[subj].map(item =>
-      `<button type="button" class="chipBtn" onclick="useExample('${item}')">✨ ${item}</button>`
-    ).join("");
-    box.innerHTML = label + buttons;
+    let html = '<div style="width:100%;font-size:14px;color:#6b7280;margin-bottom:2px;">💡 أمثلة سريعة:</div>';
+    for (let i = 0; i < subjectExamples[subj].length; i++) {
+      let item = subjectExamples[subj][i];
+      html += '<button type="button" class="chipBtn" onclick="useExample(\'' + item + '\')">✨ ' + item + '</button>';
+    }
+    box.innerHTML = html;
   }
 }
+
 function build(L, name, what, emoji, s, scenes, texts, detail){return {name:name, what:what, emoji:emoji, steps:s, scenes:scenes, texts:texts, detail:detail};}
 function getAll(L){
 return {
