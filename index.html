@@ -517,34 +517,17 @@ document.getElementById("lesson").addEventListener("input", function() {
     <button onclick="shareMyApp()" style="background: #10b981; color: white; border: none; padding: 14px 20px; border-radius: 20px; font-size: 20px; width: 88%; margin: 0; font-family: 'Cairo', Arial; font-weight: 600; cursor: pointer;">
       🔗 مشاركة التطبيق
     </button>
-      <button id="installAppBtn" onclick="installPWA()" style="background: #1e3a8a; color: white; border: none; padding: 10px 18px; border-radius: 20px; font-size: 16px; cursor: pointer;">
-    📲 تثبيت التطبيق على الهاتف
+        <button onclick="downloadApk()" style="background: #7c3aed; color: white; border: none; padding: 10px 18px; border-radius: 20px; font-size: 16px; cursor: pointer;">
+    📲 تحميل تطبيق الأندرويد (APK)
   </button>
   </div>
   
 <script>
     if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-
-  let deferredPrompt;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  function installPWA() {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then((choice) => {
-        if (choice.outcome === 'accepted') {
-          showToast("✅ تم تثبيت التطبيق على شاشتك الرئيسية!");
-        }
-        deferredPrompt = null;
-      });
-    } else {
-      showToast("📲 للتثبيت: اضغط على قائمة المتصفح (⋮) ثم اختر (إضافة إلى الشاشة الرئيسية)", false);
-    }
+      function downloadApk() {
+    const part1 = "https://www.appcreator24";
+    const part2 = ".com/app4275559-hslkit";
+    window.open(part1 + part2, "_blank");
   }
 </script>
 <script>
