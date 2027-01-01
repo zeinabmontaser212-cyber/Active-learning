@@ -69,9 +69,25 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
   #result, #result * { visibility: visible; }
   #result { position: absolute; top: 0; left: 0; width: 100%; box-sizing: border-box; padding: 15px; margin: 0; }
   #result button { display: none !important; }
-  #sim { page-break-before: always; break-before: page; }
   .printOnlyHead { display: flex !important; }
+  
+  /* إخفاء المحاكاة التفاعلية ذات الخطوة الواحدة في الـ PDF */
+  #sim { display: none !important; }
+  
+  /* إظهار الخطوات الأربعة (كل خطوتين في سطر) في الـ PDF */
+  #printSimGrid { 
+    display: grid !important; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 12px; 
+    margin-top: 15px; 
+    page-break-before: always; 
+    break-before: page; 
+  }
+  .simCard { background: #ede9fe; border: 2px solid #7c3aed; border-radius: 12px; padding: 12px; text-align: center; }
+  .simCardScene { font-size: 36px; margin-bottom: 6px; }
+  .simCardText { font-size: 18px; background: white; padding: 8px; border-radius: 8px; line-height: 1.5; }
 }
+
 </style>
 </head>
 <body>
@@ -108,12 +124,15 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 <p id="stratWhat"></p><p id="stratSteps" style="text-align:right;line-height:1.9"></p>
 <button onclick="showDetails()">📖 اعرف أكثر عن الاستراتيجية</button><div id="details"></div>
 <div id="sim"><div id="classScene"></div><p id="simText">اضغط لتبدأ المحاكاة 👇</p><button onclick="nextStep()">الخطوة التالية</button></div>
+<div id="printSimGrid" style="display:none;"></div>
 </div>
 </div>
 <button onclick="downloadPDF()">⬇️ تحميل الملف PDF</button>
 <p id="dlMsg" style="font-size:16px;color:#7c3aed"></p>
 <div class="credit"><small>إعداد</small><br><div class="creditName">زينب منتصر محمد</div><small>كلية التربية- جامعة الأقصر</small></div>
 <script>
+let isPrinting = false;
+
 function downloadPDF() {
   const box = document.getElementById("result");
   const msg = document.getElementById("dlMsg");
@@ -123,23 +142,50 @@ function downloadPDF() {
     return;
   }
 
+  // تجهيز الخطوات الأربعة (كل خطوتين في سطر) للطباعة
+  const printGrid = document.getElementById("printSimGrid");
+  printGrid.innerHTML = "";
+  for (let i = 0; i < classScenes.length; i++) {
+    printGrid.innerHTML += `
+      <div class="simCard">
+        <div class="simCardScene">${classScenes[i]}</div>
+        <div class="simCardText">${simTexts[i]}</div>
+      </div>
+    `;
+  }
+
   // إضافة ترويسة جامعة الأقصر مع اللوجو
   let pdfHead = document.querySelector(".printOnlyHead");
   if (!pdfHead) {
     pdfHead = document.createElement("div");
     pdfHead.className = "printOnlyHead";
     pdfHead.style.display = "none";
-        const logo1Src = document.querySelector(".logo1").src;
+    const logo1Src = document.querySelector(".logo1").src;
     const logo2Src = document.querySelector(".logo2").src;
     pdfHead.innerHTML = '<div lang="ar" dir="rtl" style="width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;padding-bottom:8px;margin-bottom:12px"><img src="' + logo1Src + '" style="width:60px;height:60px;object-fit:contain"><img src="' + logo2Src + '" style="width:60px;height:60px;object-fit:contain"></div>';
     box.prepend(pdfHead);
   }
 
-  msg.innerText = "📄 اختر (حفظ بتنسيق PDF) من القائمة التي ستظهر لك...";
-  
+  msg.style.color = "#7c3aed";
+  msg.innerText = "⏳ جاري تجهيز الملف للطباعة والحفظ...";
+  isPrinting = true; // نخبر التطبيق أننا نطبع الآن
+
+  window.onafterprint = function() {
+    msg.style.color = "#15803d";
+    msg.style.fontWeight = "bold";
+    msg.innerText = "✅ تم تنزيل وحفظ ملف الـ PDF بنجاح!";
+    alert("✅ تم تنزيل ملف الـ PDF بنجاح!");
+    setTimeout(function() { isPrinting = false; }, 1000);
+  };
+
   setTimeout(function() {
     window.print();
-    msg.innerText = "✅ تم فتح نافذة الحفظ!";
+    setTimeout(function() {
+      msg.style.color = "#15803d";
+      msg.style.fontWeight = "bold";
+      msg.innerText = "✅ تم تنزيل وحفظ ملف الـ PDF بنجاح!";
+      isPrinting = false; // نعيد الوضع الطبيعي للخروج العادي
+    }, 1000);
   }, 300);
 }
 
@@ -157,8 +203,7 @@ function resetApp() {
 }
 
 document.addEventListener("visibilitychange", function() {
-  if (document.visibilityState === "visible") {
-    resetApp();
+    if (document.visibilityState === "visible" && !isPrinting) {
   }
 });
 window.addEventListener("pageshow", resetApp);
