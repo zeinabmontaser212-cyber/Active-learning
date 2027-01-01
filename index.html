@@ -62,7 +62,6 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 .credit{margin-top:28px;padding:14px;background:white;border-radius:15px;border:2px dashed #7c3aed}
 .credit small{font-size:16px;color:#888}
 .creditName{font-family:'Amiri',serif;font-size:38px;font-weight:700;color:#1e3a8a;line-height:1.5}
-/* تعديل التحميل - زي الكود القديم */
 @media print {
   body { background: white; zoom: 1; padding: 0; margin: 0; }
   body * { visibility: hidden; }
@@ -70,24 +69,65 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
   #result { position: absolute; top: 0; left: 0; width: 100%; box-sizing: border-box; padding: 15px; margin: 0; }
   #result button { display: none !important; }
   .printOnlyHead { display: flex !important; }
-  
-  /* إخفاء المحاكاة التفاعلية ذات الخطوة الواحدة في الـ PDF */
   #sim { display: none !important; }
-  
-  /* إظهار الخطوات الأربعة (كل خطوتين في سطر) في الـ PDF */
   #printSimGrid { 
     display: grid !important; 
     grid-template-columns: 1fr 1fr; 
-    gap: 12px; 
-    margin-top: 15px; 
+    grid-template-rows: 1fr 1fr;
+    gap: 20px; 
+    margin-top: 20px;
+    height: 82vh;
     page-break-before: always; 
     break-before: page; 
   }
-  .simCard { background: #ede9fe; border: 2px solid #7c3aed; border-radius: 12px; padding: 12px; text-align: center; }
-  .simCardScene { font-size: 36px; margin-bottom: 6px; }
-  .simCardText { font-size: 18px; background: white; padding: 8px; border-radius: 8px; line-height: 1.5; }
+  .simCard { 
+    background: #ede9fe; 
+    border: 3px solid #7c3aed; 
+    border-radius: 18px; 
+    padding: 20px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .simStepNum {
+    background: #7c3aed;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .simCardScene { font-size: 58px; margin: 12px 0; }
+  .simCardText { font-size: 24px; background: white; padding: 14px; border-radius: 12px; line-height: 1.6; width: 92%; }
 }
 
+#toastMsg {
+  visibility: hidden;
+  min-width: 260px;
+  background-color: #15803d;
+  color: #fff;
+  text-align: center;
+  border-radius: 50px;
+  padding: 14px 24px;
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  font-size: 19px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.4s, bottom 0.4s;
+}
+#toastMsg.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 35px;
+}
 </style>
 </head>
 <body>
@@ -130,8 +170,18 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 <button onclick="downloadPDF()">⬇️ تحميل الملف PDF</button>
 <p id="dlMsg" style="font-size:16px;color:#7c3aed"></p>
 <div class="credit"><small>إعداد</small><br><div class="creditName">زينب منتصر محمد</div><small>كلية التربية- جامعة الأقصر</small></div>
-<script>
+<div id="toastMsg">✅ تم التحميل بنجاح</div>
+  <script>
 let isPrinting = false;
+
+function showToast(text) {
+  const toast = document.getElementById("toastMsg");
+  toast.innerText = text;
+  toast.className = "show";
+  setTimeout(function() {
+    toast.className = toast.className.replace("show", "");
+  }, 4000);
+}
 
 function downloadPDF() {
   const box = document.getElementById("result");
@@ -142,12 +192,13 @@ function downloadPDF() {
     return;
   }
 
-  // تجهيز الخطوات الأربعة (كل خطوتين في سطر) للطباعة
+  // تجهيز الخطوات الأربعة مرقمة وبحجم كبير يملأ الصفحة
   const printGrid = document.getElementById("printSimGrid");
   printGrid.innerHTML = "";
   for (let i = 0; i < classScenes.length; i++) {
     printGrid.innerHTML += `
       <div class="simCard">
+        <div class="simStepNum">الخطوة ${i + 1}</div>
         <div class="simCardScene">${classScenes[i]}</div>
         <div class="simCardText">${simTexts[i]}</div>
       </div>
@@ -166,26 +217,19 @@ function downloadPDF() {
     box.prepend(pdfHead);
   }
 
-  msg.style.color = "#7c3aed";
-  msg.innerText = "⏳ جاري تجهيز الملف للطباعة والحفظ...";
-  isPrinting = true; // نخبر التطبيق أننا نطبع الآن
+  msg.innerText = "";
+  isPrinting = true;
 
-  window.onafterprint = function() {
-    msg.style.color = "#15803d";
-    msg.style.fontWeight = "bold";
-    msg.innerText = "✅ تم تنزيل وحفظ ملف الـ PDF بنجاح!";
-    alert("✅ تم تنزيل ملف الـ PDF بنجاح!");
+  function confirmDownload() {
+    showToast("✅ تم التحميل بنجاح");
     setTimeout(function() { isPrinting = false; }, 1000);
-  };
+  }
+
+  window.onafterprint = confirmDownload;
 
   setTimeout(function() {
     window.print();
-    setTimeout(function() {
-      msg.style.color = "#15803d";
-      msg.style.fontWeight = "bold";
-      msg.innerText = "✅ تم تنزيل وحفظ ملف الـ PDF بنجاح!";
-      isPrinting = false; // نعيد الوضع الطبيعي للخروج العادي
-    }, 1000);
+    setTimeout(confirmDownload, 1000);
   }, 300);
 }
 
