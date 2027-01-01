@@ -450,7 +450,8 @@ document.getElementById("details").style.display = "none";
 let subject=document.getElementById("subject").value.trim(); let nature=document.getElementById("nature").value.trim(); let goal=document.getElementById("goal").value.trim(); let choose=document.getElementById("stratChoose").value.trim();
 let all=getAll(L); let key="";
 if(choose!="اقترح لي أنسب واحدة"){ key=choose; } else { key=smartPick(L, subject, nature, goal); }
-let d=all[key]; currentDetail=d.detail;
+let d=all[key]; currentDetail=d.detail; currentStratKey=key;
+setTimer((strategyStepTimes[key] && strategyStepTimes[key][0]) || 60);
 document.getElementById("result").style.display="block";
 document.getElementById("stratName").innerText=d.name;
 document.getElementById("stratWhat").innerText=d.what;
@@ -462,8 +463,39 @@ document.getElementById("simText").innerText="اضغط لتبدأ المحاكا
 document.getElementById("classScene").innerHTML="<span>👨‍🏫</span> <span>🧑‍🎓</span> <span>🧑‍🎓</span> <span>🧑‍🎓</span>";
 }
 function showDetails(){let dd=document.getElementById("details"); if(dd.style.display=="none"){dd.innerHTML=currentDetail; dd.style.display="block";} else {dd.style.display="none";}}
-function nextStep(){if(step<simTexts.length){document.getElementById("classScene").innerHTML=classScenes[step]; document.getElementById("simText").innerText=simTexts[step]; step++;} else {document.getElementById("classScene").innerHTML="<span>🎉</span> <span>👏</span> <span>🎉</span>"; document.getElementById("simText").innerText="🎉 خلصنا! كده طبقنا الاستراتيجية";}}
+function nextStep() {
+  if (!simTexts || simTexts.length === 0) return;
 
+  // جلب الزمن الخاص بالخطوة الحالية لهذه الاستراتيجية تحديداً
+  const times = strategyStepTimes[currentStratKey] ||;
+  setTimer(times[step] || 120);
+
+  document.getElementById("classScene").innerHTML = classScenes[step];
+  document.getElementById("simText").innerText = simTexts[step];
+  step = (step + 1) % simTexts.length;
+}
+let currentStratKey = "";
+
+// أزمنة الخطوات الأربعة (بالثواني) مخصصة لكل استراتيجية حسب طبيعتها التربوية
+const strategyStepTimes = {
+  "الاستقصاء":,          // 1د تهيئة، 2د تساؤل، 5د بحث وملاحظة، 3د استنتاج
+  "الخرائط الذهنية":,    // 1د فكرة رئيسية، 3د تفرع، 4د ربط وأمثلة، 2د تلخيص
+  "التعلم باللعب":,      // 1د تحديد النقاط، 2د تقسيم فرق، 5د اللعب، 2د تصحيح
+  "لعب الأدوار":,        // 1د تحديد الموقف، 2د توزيع أدوار، 5د تمثيل، 3د مناقشة
+  "المناقشة":,           // 1د عرض الفكرة، 3د تعبير، 4د حوار، 2د خلاصة
+  "فكر - شارك - ناقش":,  // 1د فكر بمفردك، 2د شارك زميلك، 3د ناقش الفصل، 1د تلخيص
+  "العصف الذهني":,       // 1د طرح السؤال، 3د توليد أفكار، 2د تسجيل، 2د تصنيف
+  "التعلم التعاوني":,    // 1د تقسيم، 2د تحديد مهام، 5د عمل جماعي، 3د عرض
+  "الجيكسو":,            // 1د تقسيم، 4د مذاكرة الجزء، 4د اجتماع الخبراء، 3د تعليم المجموعة
+  "التعلم بالمشكلات":,  // 2د عرض المشكلة، 3د تحليل، 5د بحث عن حل، 3د تقييم
+  "التعلم بالمشروعات":, // 2د فكرة المشروع، 3د تخطيط، 5د تنفيذ، 4د عرض
+  "تعليم الأقران":,      // 1د شرح سريع، 3د تحضير، 4د تعليم متبادل، 2د تقويم
+  "الفصل المقلوب":,      // 1د مراجعة الفيديو، 2د أسئلة، 5د تطبيق عملي، 2د غلق
+  "KWL":,               // 2د ماذا أعرف، 2د ماذا أريد، 4د تعلم وبحث، 2د ماذا تعلمت
+  "سرد القصص":,          // 1د تمهيد، 4د سرد القصة، 3د تحليل الأحداث، 2د استخلاص العبرة
+  "المحطات":,            // 1د تعليمات، 4د المحطة الأولى، 4د التنقل، 2د تلخيص
+  "دراسة الحالة": [120, 180, 300, 180]       // 2د قراءة الحالة، 3د تحليل المشكلة، 5د اقتراح بدائل، 3د قرار
+};
 document.getElementById("lesson").addEventListener("input", function() {
   if (this.value.trim() === "") {
     document.getElementById("result").style.display = "none";
