@@ -128,6 +128,18 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
   opacity: 1;
   bottom: 35px;
 }
+  /* تنسيق أزرار الأمثلة السريعة */
+#quickExamples { margin: 6px auto 14px auto; width: 90%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chipBtn { background: #ede9fe; color: #5b21b6; border: 1.5px solid #c4b5fd; border-radius: 20px; padding: 6px 14px; font-size: 16px; width: auto !important; margin: 2px !important; cursor: pointer; }
+.chipBtn:active { background: #7c3aed; color: white; }
+
+/* تنسيق المؤقت التفاعلي داخل المحاكاة */
+#simTimer { background: white; border: 2px dashed #7c3aed; border-radius: 15px; padding: 12px; margin-top: 14px; }
+#timerDisplay { font-size: 34px; font-weight: 800; color: #1e3a8a; margin: 4px 0; direction: ltr; }
+.timerBtns { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tBtn { background: #ede9fe; color: #5b21b6; padding: 8px 12px; font-size: 16px; border-radius: 12px; width: auto !important; margin: 2px !important; }
+.tStart { background: #15803d; color: white; }
+.tReset { background: #dc2626; color: white; }
 </style>
 </head>
 <body>
@@ -148,7 +160,8 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 <h1> استراتيجيات التعلم النشط</h1>
 <p>✍️ اكتب عنوان الدرس، واختر المادة وطبيعة الدرس، وهنرشح لك أنسب استراتيجية لتطبيقها مع طلابك </p>
 <input id="lesson" placeholder="مثال: الثقوب السوداء">
-<p>المادة:</p>
+<div id="quickExamples"></div>
+  <p>المادة:</p>
 <div id="subjectEmoji" class="subjectEmoji">🔬</div>
 <select id="subject" onchange="changeSubject()"><option>علوم</option><option>رياضيات</option><option>عربي</option><option>انجليزي</option><option>دراسات</option></select>
 <p>طبيعة الدرس:</p><select id="nature"><option>جديد</option><option>مراجعة</option><option>تطبيق</option></select>
@@ -163,7 +176,25 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
 <h2 id="stratName"></h2><div id="stratEmoji" class="shake">🔬</div>
 <p id="stratWhat"></p><p id="stratSteps" style="text-align:right;line-height:1.9"></p>
 <button onclick="showDetails()">📖 اعرف أكثر عن الاستراتيجية</button><div id="details"></div>
-<div id="sim"><div id="classScene"></div><p id="simText">اضغط لتبدأ المحاكاة 👇</p><button onclick="nextStep()">الخطوة التالية</button></div>
+<div id="sim">
+  <div id="classScene"></div>
+  <p id="simText">اضغط لتبدأ المحاكاة 👇</p>
+  <button onclick="nextStep()">الخطوة التالية</button>
+  <div id="simTimer">
+    <div style="font-size:17px;color:#5b21b6;font-weight:bold;">⏱️ مؤقت تنفيذ الخطوة</div>
+    <div id="timerDisplay">02:00</div>
+    <div class="timerBtns">
+      <button class="tBtn" onclick="setTimer(60)">1 د</button>
+      <button class="tBtn" onclick="setTimer(120)">2 د</button>
+      <button class="tBtn" onclick="setTimer(180)">3 د</button>
+      <button class="tBtn" onclick="setTimer(300)">5 د</button>
+    </div>
+    <div class="timerBtns">
+      <button id="toggleTimerBtn" class="tBtn tStart" onclick="toggleTimer()">▶️ ابدأ</button>
+      <button class="tBtn tReset" onclick="resetTimer()">🔄 تصفير</button>
+    </div>
+  </div>
+</div>
 <div id="printSimGrid" style="display:none;"></div>
 </div>
 </div>
@@ -252,7 +283,29 @@ document.addEventListener("visibilitychange", function() {
 });
 window.addEventListener("pageshow", resetApp);
   function getSubjectEmoji(s){if(s=="علوم")return"🔬";if(s=="رياضيات")return"🔢";if(s=="عربي")return"📚";if(s=="انجليزي")return"🔤";if(s=="دراسات")return"🌍";return"📚";}
-function changeSubject(){document.getElementById("subjectEmoji").innerText=getSubjectEmoji(document.getElementById("subject").value.trim());}
+const subjectExamples = {
+  "علوم": ["الثقوب السوداء", "دورة الماء في الطبيعة", "الجهاز الهضمي"],
+  "رياضيات": ["الكسور الاعتيادية", "مساحة المثلث", "المعادلات الجبرية"],
+  "عربي": ["كان وأخواتها", "التشبيه والاستعارة", "همزة الوصل والقطع"],
+  "انجليزي": ["Past Simple Tense", "Daily Routines", "Conditional If"],
+  "دراسات": ["نهر النيل", "الحضارة الفرعونية", "المناخ في مصر"]
+};
+
+function useExample(title) {
+  document.getElementById("lesson").value = title;
+  suggest();
+}
+
+function changeSubject() {
+  const subj = document.getElementById("subject").value.trim();
+  document.getElementById("subjectEmoji").innerText = getSubjectEmoji(subj);
+  const box = document.getElementById("quickExamples");
+  if (box && subjectExamples[subj]) {
+    box.innerHTML = subjectExamples[subj].map(item =>
+      `<button type="button" class="chipBtn" onclick="useExample('${item}')">✨ ${item}</button>`
+    ).join("");
+  }
+}
 function build(L, name, what, emoji, s, scenes, texts, detail){return {name:name, what:what, emoji:emoji, steps:s, scenes:scenes, texts:texts, detail:detail};}
 function getAll(L){
 return {
@@ -452,6 +505,66 @@ document.getElementById("lesson").addEventListener("input", function() {
       alert('تم نسخ رابط التطبيق! يمكنك لصقه ومشاركته الآن.');
     }
   }
+let timerSeconds = 120;
+let timerDefault = 120;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  document.getElementById("timerDisplay").innerText = m + ":" + s;
+}
+
+function setTimer(sec) {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = sec;
+  timerDefault = sec;
+  document.getElementById("toggleTimerBtn").innerText = "▶️ ابدأ";
+  updateTimerDisplay();
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+  } catch (e) {}
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("toggleTimerBtn");
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.innerText = "▶️ استكمال";
+  } else {
+    if (timerSeconds <= 0) timerSeconds = timerDefault;
+    btn.innerText = "⏸️ إيقاف";
+    timerInterval = setInterval(function() {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerText = "▶️ ابدأ";
+        playBeep();
+        showToast("⏰ انتهى وقت الخطوة!");
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  setTimer(timerDefault);
+}
+
+window.addEventListener("DOMContentLoaded", changeSubject);
 </script>
   <div id="infoModal" onclick="if(event.target===this)this.style.display='none'" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box;">
   <div style="background: #fff7e6; border: 2px solid #7e57c2; border-radius: 18px; max-width: 380px; width: 100%; padding: 20px; text-align: right; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
