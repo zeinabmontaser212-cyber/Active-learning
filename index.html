@@ -174,21 +174,21 @@ button{background:#7c3aed;color:white;padding:18px 28px;border:none;border-radiu
   <script>
 let isPrinting = false;
 
-function showToast(text) {
+function showToast(text, isWarning = false) {
   const toast = document.getElementById("toastMsg");
   toast.innerText = text;
+  toast.style.backgroundColor = isWarning ? "#dc2626" : "#15803d";
   toast.className = "show";
   setTimeout(function() {
     toast.className = toast.className.replace("show", "");
   }, 4000);
 }
-
 function downloadPDF() {
   const box = document.getElementById("result");
   const msg = document.getElementById("dlMsg");
 
-  if (box.style.display !== "block") {
-    alert("اضغط على (اعرف الاستراتيجية) أولاً!");
+  if (box.style.display !== "block"){
+    showToast("⚠️ اضغط على (اعرف الاستراتيجية) أولاً!", true);
     return;
   }
 
@@ -389,7 +389,7 @@ function suggest(){
     document.getElementById("result").style.display = "none";
     document.getElementById("details").style.display = "none";
     document.getElementById("dlMsg").innerText = "";
-    alert("⚠️ من فضلك اكتب عنوان الدرس أو اختر استراتيجية أولاً!");
+        showToast("⚠️ من فضلك اكتب عنوان الدرس أو اختر استراتيجية أولاً!", true);
     return;
   }
 let L = document.getElementById("lesson").value.trim() || "\u0627\u0644\u064A\u0648\u0645";
